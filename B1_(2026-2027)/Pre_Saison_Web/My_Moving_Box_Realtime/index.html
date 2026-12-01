@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+        #my_box_realtime {
+            background-color: red;
+            position: absolute;
+            right: 70px;
+            bottom: 70px;
+            min-width: 100px;
+            min-height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+     <div id="my_box_realtime"></div>
+
+     <script type="text/javascript">
+       let box = document.getElementById('my_box_realtime');
+
+        let duration = 35000; 
+       let startTime = null;
+       
+       let startRight, startBottom;
+
+        function initAnimation() {
+           
+           startRight = (window.innerWidth / 2) - (box.offsetWidth / 2);
+           startBottom = (window.innerHeight / 2) - (box.offsetHeight / 2);
+
+            
+           box.style.right = startRight + 'px';
+           box.style.bottom = startBottom + 'px';
+
+            
+           startTime = null;
+           requestAnimationFrame(animate);
+       }
+
+        function animate(currentTime) {
+           if (!startTime) startTime = currentTime;
+           let timeElapsed = currentTime - startTime;
+
+            let progress = Math.min(timeElapsed / duration, 1);
+
+            
+           let currentRight = startRight - (startRight * progress);
+           let currentBottom = startBottom - (startBottom * progress);
+
+            box.style.right = currentRight + 'px';
+           box.style.bottom = currentBottom + 'px';
+
+            if (progress < 1) {
+               requestAnimationFrame(animate);
+           } else {
+               
+               initAnimation();
+           }
+       }
+
+        
+       initAnimation();
+    </script>
+</body>
+</html>
